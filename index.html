@@ -261,7 +261,7 @@ const PGR=`1|ETHEF-39|Ethephon 39% S.L|Improve coloration and accelerates unifor
 5|ACHIVER|Sodium Para-Nitro Phenolate 0.3~% SL|Improves flowering and fruiting in plants.|40 ML|EP 10|500 ML:110,1 LTR:200
 6|NEO GOLD 98|Super Pottasium F Humate 98%~Purity (POUCH)~Super Pottasium F Humate 98%~Purity (DABBA)|Plant Growth Pramotor|30 GM~30 GM|POUCH~DABA|250 GM:45,500 GM:80,1 KG:120,250 GM:60,500 GM:100,1 KG:155`;
 const SIL=`1|NEO SPREDER|Silicon Based Excellent Spreader|Silicone Based, Spraeading|5 ML~10 ML|SQUAIRE|50 ML:25,100 ML:45,250 ML:95,500 ML:180,100 ML:37,250 ML:75,500 ML:140`;
-const ORIG=()=>({co:{name:'NEOLECT CROP SCIENCE',tag:'Pesticides | Insecticides | Herbicides | PGR',email:'neolecropscie@gmail.com',date:'11-08-2026',logo:''},
+const ORIG_S=()=>({co:{name:'NEOLECT CROP SCIENCE',tag:'Pesticides | Insecticides | Herbicides | PGR',email:'neolecropscie@gmail.com',date:'11-08-2026',logo:''},
 cats:[
 {id:'INSECTICIDES',name:'INSECTICIDES',products:[
 L('1','ABBORT','Abamectin 1.9% EC','Miticides, Thrips, Sucking Pest','20 ML','IBM',[['250 ML',130],['500 ML',260],['1 LTR',500]]),
@@ -304,11 +304,11 @@ function render(){const m=$('#main');
  if(view==='dash'){m.innerHTML='<h2>Dashboard <small style="font-weight:400;color:#666">&middot; '+esc(LST?LST.name:'')+'</small></h2><div class="cards">'+D.cats.map((c,i)=>`<div class="card"><b>${c.products.length}</b><div>${esc(c.name)}</div><div>${c.products.reduce((a,p)=>a+p.packs.length,0)} packings</div><button class="btn" data-v="c${i}">Open</button></div>`).join('')+'</div><h3>Print</h3><div class="bar">'+['all',...D.cats.map((c,i)=>i)].map(x=>`<button class="btn or" data-pr="${x}">${x==='all'?'Print All Categories':'Print '+esc(D.cats[x].name)}</button>`).join('')+'</div><h3>Search all</h3><div class="bar"><input id="gq" placeholder="Search product / brand" value="'+esc(q)+'"><select id="gc"><option value="">All categories</option>'+D.cats.map((c,i)=>`<option value="${i}" ${cf==i&&cf!==''?'selected':''}>${esc(c.name)}</option>`).join('')+'</select></div><div id="res"></div>';res();return}
  if(view[0]==='c'){const i=+view.slice(1);m.innerHTML=catView(i);return}
  if(view==='prev'){m.innerHTML='<div class="bar"><select id="pdfsel"><option value="all">All Categories</option>'+D.cats.map((c,i)=>`<option value="${i}">${esc(c.name)}</option>`).join('')+'</select><button class="btn pri" data-pdf="1">Save as PDF</button></div><div class="bar"><button class="btn or" data-pr="all">Print All Categories</button>'+D.cats.map((c,i)=>`<button class="btn" data-pr="${i}">Print ${esc(c.name)}</button>`).join('')+'</div><p style="font-size:13px">Drag the right edge of a column heading to resize the column; drag the bottom edge of a packing cell to resize a row. <button class="btn" data-a="rl">Reset layout</button></p><div id="prevwrap"><div id="prev" class="doc">'+docHTML(D.cats.map((c,i)=>i),1)+'</div></div>';return}
- if(view==='set'){const c=D.co;m.innerHTML=`<h2>Settings</h2><div class="grid"><div><label>Company name</label><input data-co="name" value="${esc(c.name)}"></div><div><label>Tagline</label><input data-co="tag" value="${esc(c.tag)}"></div><div><label>Email</label><input data-co="email" value="${esc(c.email)}"></div><div><label>Document date</label><input data-co="date" value="${esc(c.date)}"></div><div><label>Print date</label><input data-co="pdate" value="${esc(c.pdate||new Date().toLocaleDateString('en-GB'))}"></div><div><label>Table border thickness (px, e.g. 2 or 3)</label><input type="number" min="1" max="5" step="1" data-co="bw" value="${esc(c.bw||2)}"></div><div><label>Logo (image upload)</label><input type="file" id="logo" accept="image/*"></div></div><h3>Category names</h3><div class="grid">${D.cats.map((x,i)=>`<div><input data-cn="${i}" value="${esc(x.name)}"></div>`).join('')}</div><h3>Bulk Entry (paste text)</h3><p style="font-size:13px">One product per line: <code>SR|BRAND|TECHNICAL|USES|DOSE|PACK SHAPE|pack:rate,pack:rate</code>. Use ~ for a line break inside a field. Tip: click Load Category as Text, edit everything in bulk, then Replace.</p><div class="bar"><select id="bsel">${D.cats.map((x,i)=>`<option value="${i}">${esc(x.name)}</option>`).join('')}</select><button class="btn" data-a="bx">Load Category as Text</button><button class="btn pri" data-a="bi">Replace Category</button><button class="btn or" data-a="ba">Add to Category</button></div><textarea id="btxt" rows="10" style="font-family:monospace;font-size:12px"></textarea><h3>Backup</h3><div class="bar"><button class="btn pri" data-a="exj">Export Backup (JSON)</button><label class="btn">Import Backup<input type="file" id="imp" accept=".json" hidden></label><button class="btn" data-a="exc">Export CSV</button><button class="btn red" data-a="rst">Restore Original PDF Data</button></div>`}}
+ if(view==='set'){const c=D.co;m.innerHTML=`<h2>Settings</h2><div class="grid"><div><label>Company name</label><input data-co="name" value="${esc(c.name)}"></div><div><label>Tagline</label><input data-co="tag" value="${esc(c.tag)}"></div><div><label>Email</label><input data-co="email" value="${esc(c.email)}"></div><div><label>Document date</label><input data-co="date" value="${esc(c.date)}"></div><div><label>Print date</label><input data-co="pdate" value="${esc(c.pdate||new Date().toLocaleDateString('en-GB'))}"></div><div><label>Table border thickness (px, e.g. 2 or 3)</label><input type="number" min="1" max="5" step="1" data-co="bw" value="${esc(c.bw||2)}"></div><div><label>Logo (image upload)</label><input type="file" id="logo" accept="image/*"></div></div><h3>Category names</h3><div class="grid">${D.cats.map((x,i)=>`<div><input data-cn="${i}" value="${esc(x.name)}"></div>`).join('')}</div><h3>Bulk Entry (paste text)</h3><p style="font-size:13px">One product per line: <code>SR|BRAND|TECHNICAL|USES|DOSE|${SHP?'PACK SHAPE|':''}pack:rate,pack:rate</code>. Use ~ for a line break inside a field. Tip: click Load Category as Text, edit everything in bulk, then Replace.</p><div class="bar"><select id="bsel">${D.cats.map((x,i)=>`<option value="${i}">${esc(x.name)}</option>`).join('')}</select><button class="btn" data-a="bx">Load Category as Text</button><button class="btn pri" data-a="bi">Replace Category</button><button class="btn or" data-a="ba">Add to Category</button></div><textarea id="btxt" rows="10" style="font-family:monospace;font-size:12px"></textarea><h3>Backup</h3><div class="bar"><button class="btn pri" data-a="exj">Export Backup (JSON)</button><label class="btn">Import Backup<input type="file" id="imp" accept=".json" hidden></label><button class="btn" data-a="exc">Export CSV</button><button class="btn red" data-a="rst">Restore Original PDF Data</button></div>`}}
 function res(){const r=$('#res');if(!r)return;const s=q.toLowerCase();let h='';D.cats.forEach((c,ci)=>{if(cf!==''&&cf!=ci)return;c.products.forEach((p,pi)=>{if(!s||(p.brand+p.tech+p.sr).toLowerCase().includes(s))h+=`<div class="card" style="margin:4px 0"><b style="font-size:16px">${esc(p.brand)}</b> <small>${esc(c.name)}</small><br>${esc(p.tech)}<br><button class="btn" data-v="c${ci}" data-open="${pi}">Edit</button></div>`})});r.innerHTML=h||'<p>No products.</p>'}
 function catView(i){const c=D.cats[i],s=q.toLowerCase();return `<h2>${esc(c.name)}</h2><div class="bar"><input id="cq" placeholder="Search by brand / technical name" value="${esc(q)}"><button class="btn pri" data-add="${i}">+ Add Product</button><button class="btn or" data-pr="${i}">Print ${esc(c.name)}</button></div>`+c.products.map((p,pi)=>{if(s&&!(p.brand+p.tech).toLowerCase().includes(s))return'';const f=(k,l,t)=>`<div><label>${l}</label>${t?`<textarea rows="2" data-c="${i}" data-i="${pi}" data-f="${k}">${esc(p[k])}</textarea>`:`<input data-c="${i}" data-i="${pi}" data-f="${k}" value="${esc(p[k])}">`}</div>`;
- return `<details id="p${i}_${pi}"><summary>${esc(p.sr)}. ${esc(p.brand)} – ${esc(p.tech.replace(/\n/g,' '))}</summary><div class="grid">${f('sr','Serial Number')}${f('brand','Brand Name')}${f('tech','Technical Name',1)}${f('uses','Uses',1)}${f('dose','Dose Per 15 Ltr Water',1)}${f('shape','Pack Shape',1)}</div><div class="packs"><label>Available Packing / Rate</label>${p.packs.map((k,ki)=>`<div class="pk"><input data-c="${i}" data-i="${pi}" data-k="${ki}" data-g="p" value="${esc(k.p)}"><input data-c="${i}" data-i="${pi}" data-k="${ki}" data-g="r" value="${esc(k.r)}"><button class="btn red" data-dp="${i},${pi},${ki}">✕</button></div>`).join('')}<button class="btn" data-ap="${i},${pi}">+ Add Packing</button> <button class="btn pri" data-a="sv">Save</button> <button class="btn" data-dup="${i},${pi}">Duplicate</button> <button class="btn red" data-del="${i},${pi}">Delete</button></div></details>`}).join('')}
-const DCW=[5,13,18,23,9,10,8,14],HD=['SR NO.','BRAND NAME','TECHNICAL NAME','USES','DOSE Per 15 Ltr water','AVAILABLE PACKING','RATE','PACK SHAPE'];
+ return `<details id="p${i}_${pi}"><summary>${esc(p.sr)}. ${esc(p.brand)} – ${esc(p.tech.replace(/\n/g,' '))}</summary><div class="grid">${f('sr','Serial Number')}${f('brand','Brand Name')}${f('tech','Technical Name',1)}${f('uses','Uses',1)}${f('dose','Dose Per 15 Ltr Water',1)}${SHP?f('shape','Pack Shape',1):''}</div><div class="packs"><label>Available Packing / Rate</label>${p.packs.map((k,ki)=>`<div class="pk"><input data-c="${i}" data-i="${pi}" data-k="${ki}" data-g="p" value="${esc(k.p)}"><input data-c="${i}" data-i="${pi}" data-k="${ki}" data-g="r" value="${esc(k.r)}"><button class="btn red" data-dp="${i},${pi},${ki}">✕</button></div>`).join('')}<button class="btn" data-ap="${i},${pi}">+ Add Packing</button> <button class="btn pri" data-a="sv">Save</button> <button class="btn" data-dup="${i},${pi}">Duplicate</button> <button class="btn red" data-del="${i},${pi}">Delete</button></div></details>`}).join('')}
+let DCW,HD,SHP=true;
 function docHTML(list,edit){const c=D.co,cw=D.cw||DCW,rh=D.rh||{};return list.map(i=>{const k=D.cats[i];
 const cg='<colgroup>'+cw.map(w=>`<col style="width:${w}%">`).join('')+'</colgroup>';
 const th='<thead><tr>'+HD.map((h,x)=>`<th>${h}${edit?`<i class="rz" data-c="${x}"></i>`:''}</th>`).join('')+'</tr></thead>';
@@ -317,7 +317,7 @@ for(let q=0;q<n;q++){const x=p.packs[q]||{p:'',r:''},key=i+'_'+pi+'_'+q,H=rh[key
 h+=`<tr${H}>`;
 if(!q)h+=`<td rowspan="${n}">${esc(p.sr)}</td><td rowspan="${n}">${esc(p.brand)}</td><td rowspan="${n}">${esc(p.tech)}</td><td rowspan="${n}">${esc(p.uses)}</td><td rowspan="${n}">${esc(p.dose)}</td>`;
 h+=`<td class="pc">${esc(x.p)}${edit?`<i class="rzr" data-k="${key}"></i>`:''}</td><td class="pc">${esc(x.r)}</td>`;
-if(!q)h+=`<td rowspan="${n}">${esc(p.shape)}</td>`;h+='</tr>'}
+if(!q&&SHP)h+=`<td rowspan="${n}">${esc(p.shape)}</td>`;h+='</tr>'}
 return h+'</tbody>'}).join('');
 return `<div class="sec"><div class="hd"><img src="${esc(c.logo||LOGO)}" alt=""><div><div class="n">${esc(c.name)}</div><small>${esc(c.tag)}</small><small>Email : ${esc(c.email)}</small></div></div><table class="mt"><caption>${esc(k.name)} &nbsp; <span style="float:right;font-size:8pt">${esc(c.date)}</span></caption>${cg}${th}${body}</table></div>`}).join('')}
 let drag=null;
@@ -337,12 +337,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.dp){const[c,p,k]=A(d.dp);D.cats[c].products[p].packs.splice(k,1);save();render();$('#p'+c+'_'+p).open=true}
  if(d.dup){const[c,p]=A(d.dup);D.cats[c].products.splice(p+1,0,JSON.parse(JSON.stringify(D.cats[c].products[p])));save();render()}
  if(d.del){const[c,p]=A(d.del);if(confirm('Delete this product?')){D.cats[c].products.splice(p,1);save();render()}}
- if(d.a==='bx'){const c=D.cats[$('#bsel').value];$('#btxt').value=c.products.map(p=>[p.sr,p.brand,p.tech,p.uses,p.dose,p.shape].map(x=>String(x).replace(/\n/g,'~')).join('|')+'|'+p.packs.map(k=>k.p+':'+k.r).join(',')).join('\n')}
- if(d.a==='bi'||d.a==='ba'){const t=$('#btxt').value.trim();if(!t)return;let n;try{n=P(t)}catch(x){alert('Format error. Each line needs 7 parts separated by |');return}if(n.some(p=>p.packs.some(k=>!k.p)))return alert('Format error in packing list');const c=D.cats[$('#bsel').value];if(d.a==='bi'){if(!confirm('Replace ALL products in '+c.name+' with '+n.length+' products?'))return;c.products=n}else c.products.push(...n);save();toast(n.length+' products saved')}
+ if(d.a==='bx'){const c=D.cats[$('#bsel').value];$('#btxt').value=c.products.map(p=>[p.sr,p.brand,p.tech,p.uses,p.dose,...(SHP?[p.shape]:[])].map(x=>String(x).replace(/\n/g,'~')).join('|')+'|'+p.packs.map(k=>k.p+':'+k.r).join(',')).join('\n')}
+ if(d.a==='bi'||d.a==='ba'){const t=$('#btxt').value.trim();if(!t)return;let n;try{n=(SHP?P:PP)(t)}catch(x){alert('Format error. Each line needs 7 parts separated by |');return}if(n.some(p=>p.packs.some(k=>!k.p)))return alert('Format error in packing list');const c=D.cats[$('#bsel').value];if(d.a==='bi'){if(!confirm('Replace ALL products in '+c.name+' with '+n.length+' products?'))return;c.products=n}else c.products.push(...n);save();toast(n.length+' products saved')}
  if(d.a==='rl'&&confirm('Reset column widths and row heights?')){delete D.cw;delete D.rh;save();render()}
  if(d.a==='sv'){save();toast('Saved')}
  if(d.a==='exj')dl('neolect-backup.json',JSON.stringify(D,null,1),'application/json');
- if(d.a==='exc'){const r=[['Category','SR','Brand','Technical','Uses','Dose','Packing','Rate','Shape']];D.cats.forEach(c=>c.products.forEach(p=>p.packs.forEach(k=>r.push([c.name,p.sr,p.brand,p.tech,p.uses,p.dose,k.p,k.r,p.shape]))));dl('neolect-products.csv',r.map(x=>x.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
+ if(d.a==='exc'){const r=[['Category','SR','Brand','Technical','Uses','Dose','Packing','Rate',...(SHP?['Shape']:[])]];D.cats.forEach(c=>c.products.forEach(p=>p.packs.forEach(k=>r.push([c.name,p.sr,p.brand,p.tech,p.uses,p.dose,k.p,k.r,...(SHP?[p.shape]:[])]))));dl('neolect-products.csv',r.map(x=>x.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
  if(d.a==='rst'&&confirm('Replace ALL saved data with the original PDF data? This cannot be undone.')){D=ORIG();save();go('dash')}
 });
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
@@ -354,6 +354,132 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  else if(t.id==='imp'&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.cats)throw 0;if(confirm('Replace current data with this backup?')){D=j;save();go('dash')}}catch(x){alert('Invalid backup file')}};r.readAsText(t.files[0])}
  else if(t.id==='gc'){cf=t.value;res()}});
 document.addEventListener('input',e=>{if(e.target.id==='gq'){q=e.target.value;res()}if(e.target.id==='cq'){q=e.target.value;const p=e.target.selectionStart;$('#main').innerHTML=catView(+view.slice(1));const n=$('#cq');n.focus();n.setSelectionRange(p,p)}});
+const PP=s=>s.trim().split('\n').map(l=>{const f=l.split('|').map(x=>x.replace(/~/g,'\n'));return L(f[0],f[1],f[2],f[3],f[4],'',f[5].split(',').map(k=>{const i=k.lastIndexOf(':');return [k.slice(0,i),k.slice(i+1)]}))});
+const PINS=`1|ABBORT|Abamectin 1.9% EC|Miticides, Thrips, Sucking Pest|20 ML|250 ML:130,500 ML:260,1 LTR:500
+2|NEOPRIDE|Acetamiprid 20% SP|Systemic insecticide for White Flies|20 GM|100 GM:50,250 GM:125
+3|NEO PHATE|Acephate 75% SP|Jassid,Ballworm,Stem Borer, Aphids|30 GM|250 GM:100,500 GM:200,1 KG:380
+4|NEO LENEER|Acephate 50% +~Fipronil 5% WDG|Control ants, beetles, cockroaches, fleas, ticks, termites, mole crickets, thrips, rootworms|40 GM|250 GM:130,500 GM:250,1 KG:480
+5|NEO LONCER|Acephate 50% +~Imidacloprid 1.8% SP|Fruit borers, Caterpillars, Weevils, Aphids, Thrips, White Flies, Mealybugs, etc.|50 GM|250 GM:110,500 GM:200,1 KG:400
+6|ALFA CYPE|Alphacypermethrin 10% EC|Chewing & Sucking Pest|30 ML|250 ML:100,500 ML:195,1 LTR:370
+7|BEN STAR|Bifenthrin 10% EC|Bollworm, Sucking pest and White fly in Cotton, & Stem borer in Rice and Termite in Sugarcane.|40 ML|250 ML:170,500 ML:310,1 LTR:600
+8|B-FEZIN|Buprofezin 25% SC|BPH, Whiteflies, Aphods, Jassids, Thrips, Yellow mite, Hoppers.|40 ML|250 ML:110,500 ML:210,1 LTR:400
+9|B-PHATE|Buprofenzin 15% +~Acephate 35% WP|Controls Whiteflies, BPH, aphids, thrips and other sucking and chewing pests|40 GM|250 GM:110,500 GM:200,1 KG:400
+10|B-FEZIN GOLD|Buprofezin 23.1% w/w +~Fipronil 3.85% W/W SC|Control ants, beetles, cockroaches, fleas, ticks, termites, and other insects|40 ML|250 ML:160,500 ML:310,1 LTR:600
+11|CAP TOP 4G|Cartap Hydrochloride 4% GR|Leaf Folders, Stem borers, cutworms, leaf hoppers|7.5 kg to 10 kg~Acre / as per|5 KG:250,1 KG:70
+12|CAP TOP 50|Cartap Hydrochloride 50% SP|Chewing, Sucking, Biting insects|50 GM|100 GM:140,250 GM:335,500 GM:660
+13|NEO PLUS|Chlorantraniliprole 18.5% SC|Cutworm, Armyworms, Moths & Midges|5 ML|30 ML:75,60 ML:146,150ML:360,250 ML:600
+14|FORTUNER|Chlorantraniliprole 0.4% w/w GR|Lepidopteran pest in Rice & Sugarcane|4 KG ACRE|4 KG:250,1 KG:70
+15|CLAMPI GOLD|Chlorantraniliprole 4.3% w/w +~Abamectin 1.7% w/w SC|Spider Mites, leaf miners, caterpillars, fruit borers|20 ML|100 ML:65,250 ML:145,500 ML:285,1 LTR:550
+16|CMPI GO|Chlorantraniliprole 9.3% +~Lambda-Cyhalothrin 4.6% ZC|Tuta absoluta, Diamondback moth, Fall Armyworm and all other caterpillars|15 ML|100 ML:90,250 ML:210,500 ML:410,1 LTR:800
+17|CLAMPI SILVER|Chlorantraniliprole 8.8% +~Thiamethoxam 17.5% SC|Leaf Folders, Stem borers, Whitefly, green leaf hoppers|15 ML|100 ML:75,250 ML:170,500 ML:335,1 LTR:650
+18|KLOREX 10 GR|Chlorpyriphos 10% GR|Termites, Mosquitoes, cutworms, Corn rootworms, grubs, fire ants|5 KG ACRE|5 KG:250,1 KG:70
+19|KLOREX 50|Chloropyriphose 50% EC|Controling Cut-Worm|30 ML|250 ML:110,500 ML:210,1 LTR:400
+20|KLOREX 505|Chloropyriphose 50% +~Cyper 5%|Chewing And Sucking Insect Pests|40 ML|250 ML:115,500 ML:230,1 LTR:440
+21|KLOREX 20|Clorophyriphose 20% EC|Controling Cut-Worm|50 ML|250 ML:80,500 ML:150,1 LTR:280
+22|NEO CYPE 25|Cypermethrin 25% EC|Kills all lettuce, fleas and termite & pyrethroid insecticides|30 ML|250 ML:100,500 ML:185,1 LTR:350
+23|NEO CYPE 10|Cypermethrin 10% EC|Kills all lettuce, fleas and termite & pyrethroid insecticides|50 ML|500 ML:150,1 LTR:280
+24|D-METH|Deltamethrin 11% w/w EC|Control pests such as mites, ants, weevils, leafminer, beetles, stem|20 ML|250 ML:260,500 ML:485,1 LTR:950
+25|DIRON 50|Diafenthiuron 50% WP|Whiteflies, Diamond back moth, mites and sucking pest|30 GM|100 GM:110,250 GM:250,500 GM:500
+26|DIRON|Diafenthuiron 47.8% w/w SC|Broad Spectrum Insecticide for aphids,Jassids, Thrips & Whiteflies|15 ML|100 ML:100,250 ML:235,500 ML:450
+27|DIRON -OFF|Diafenthiuron 47% +~Bifenthrin 9.4% SC|Controls Whiteflies, aphids, thrips and other sucking and chewing pests|30 ML|100 ML:145,250 ML:350,500 ML:680
+28|ROCKET|Dimethoate 30% EC|Insects and pests such as Hopper, Aphids, Thrips, Mites, Mealy bugs and White flies.|40 ML|250 ML:160,500 ML:285,1 LTR:550
+29|D-FURAN|Dinotefuran 20% w/w SG|Brown Plant hopper, Aphids, Jassids, Thrips, and Whitefly|10 GM|50 GM:85,100 GM:165,250 GM:380,500 GM:750
+30|CHECK MATE -D|Dinotefuran 15% +~Pymetrozine 45% WG|Brown Plant Hopper, Green leaf Hopper, White Backed Plant Hopper|10 GM|50 GM:85,150 GM:250
+31|LARVA GOLD|Emamectin Benzoate 1.9% EC|Larvicide, Bollworm|20 ML|250 ML:180,500 ML:345,1 LTR:680
+32|NEO CLAIM|Emamectin Benzoate 5% SG|All Type of Larvicides|10 GM|50 GM:45,100 GM:80,250 GM:200,500 GM:400
+33|CLAIM STAR|Emamectin Benzoate 3.0% +~Thiamethoxam 12.0% WG|Control stem borer, gall midge, leaf folder, and tea semi looper bug sucking pests|15 GM|100 GM:75,250 GM:155,500 GM:290
+34|ICON|Ethion 50% EC|Control Red spider mite, purple mites, yellow mite, thrips, scale, White fly, bollworms, Pod borer|35 ML|250 ML:125,500 ML:240,1 LTR:460
+35|ECOTHRIN 405|Ethion 40% +~Cypermethrin 5% EC|All types of Boll worms on cotton and leaf eating and fruit boring caterpillars in a wide.|30 ML|250 ML:140,500 ML:260,1 LTR:500
+36|FEN CARB 50|Fenobucarb (B.P.M.C) 50% EC|Brown Plant Hopper, Green leaf Hopper|40 ML|250 ML:135,500 ML:250,1 LTR:460
+37|FEN MITE|Fenpyroximate 5% EC|Red Spider, Mites, Pink & Purple tea mites|30 ML|250 ML:180,500 ML:330,1 LTR:640
+38|FACTOR|Fipronil 0.3% w/w GR|Stem Borer, Brown Plant Hopper Leaf Folder, Whorl Maggot, Green Leaf Hopper|5 KG ACRE|5 KG:240,1 KG:65
+39|FACTOR PLUS|Fipronil 0.6% w/w GR|Controlling stem borer and leaf folder in rice and termites|4 KG ACRE|4 KG:250,1 KG:75
+40|FIPI-5|Fipronil 5% SC|Control Insect Like, Steam Borar,Brown Hopper,Green Leaf Hopper,Leaf Folder|40 ML|250 ML:100,500 ML:180,1 LTR:350
+41|FIPI-GOLD|Fipronil 18.87% w/w SC|Red mites, thrips and all sucking pests|20 ML|100 ML:130,250 ML:310,500 ML:610,1 LTR:1200
+42|FIMIDA|Fipronil 40% +~Imidacloprid 40% WG|Brown Plant hoppers, Rice Hoppers, Termites, White backed planthoppers, Green Leaf|5 GM, As Per~Crop|50 GM:190,100 GM:350,250 GM:850
+43|NEO JUMP|Fipronil 80% WG|Stem Borer, Leaf Folder, Thrips|3 GM|100 GM:450,250 GM:1100
+44|IMP PRO|Imidacloprid 17.8% SL|White Fly, Aphide, Jasside|30 ML|250 ML:150,500 ML:285,1 LTR:550
+45|IMP|Imidacloprid 30.5% SC|Sucking Pest Green White|15 ML|250 ML:150,500 ML:285,1 LTR:550
+46|IMP STAR|Imidacloprid 48% FS|Sucking insects including LeafPlant hoppers aphids Thrips and White flies|10 ML for spray~For Soil as per~seeds|100 ML:100,250 ML:235,500 ML:460,1 LTR:900
+47|ADMIDA|Imidacloprid 70% WG|Control ricehoppers thrips termites turf and soil insects and some beetle species|3 GM|30 GM:60,50 GM:90,100 GM:160,250 GM:380
+48|LIM PLUS|Imidacloprid 6% +~Lambda cyhalothrin 4% SL|Stem Borer Hispa Plant Hopper Gundhi Bug|25 ML|250 ML:135,500 ML:260,1 LTR:500
+49|NEO CRAB|Indoxacarb 14.5% SC|Control parasitic wasps predatory mites bigeyed bugs damsel bugs minute pirate bugs and spiders|15 ML|100 ML:150,250 ML:350,500 ML:680,1 LTR:1330
+50|LIM GOLD|Lambda Cyhalothrin 5% EC|Miticides Thrips Sucking Pest|20 ML|250 ML:90,500 ML:175,1 LTR:330
+51|LIM SILVER|Lambda Cyhalothrin 2.5% EC|Miticides Thrips Sucking Pest|30 ML|500 ML:145,1 LTR:270
+52|JACKSUN|Lambda Cyhalothrin 4.9% CS|Steam Borar leaf Folder Thrips & Flea Beetle Pod Borer|20 ML|500 ML:135,1 LTR:250
+53|M-THION 50|Malathion 50% EC|Mosquito Fruit Fly Pest Control in Home Warehouse|30 ML|250 ML:130,500 ML:235,1 LTR:450
+54|NEO POWER 3|Neem Oil 300 ppm|Thrips & Sucking Pest|50 ML|500 ML:170,1 LTR:330
+55|NEO POWER 10|Neem Oil 10000 ppm|Excellent control over Thrips Mites & Sucking Pest|20 ML|500 ML:250,1 LTR:480
+56|ENOVA|Novaluron 10% EC|Kills American Bollworm Fruit- Pod Borer Diamond Back Moth Tobacco Caterpillar|15 ML As Per~Crop|100 ML:190,250 ML:445,500 ML:850,1 LTR:1685
+57|ENOVA GOLD|Novaluran 5.25% +~Emamectin Benzoate 0.9% w/w~SC|Prevent and control the cabbage chillies red gram rice caterpillar Borer and other insects etc|30 ML|100 ML:130,250 ML:310,500 ML:610,1 LTR:1200
+58|NEOPRO 50|Profenophos 50% EC|Control All Sucking Pests And Foliar Feeding Larva|35 ML|250 ML:135,500 ML:235,1 LTR:450
+59|NEOPRO 404|Profenofos 40% +~Cypermethrin 4% EC|Thrips Sucking Pest Insecticides|30 ML|250 ML:140,500 ML:240,1 LTR:480
+60|CHECK MATE 50|Pymetrozine 50% WG|Systematic insecticides and recommended for the control of Brown plant hopper in Rice crop|15 GM|50 GM:90,100 GM:160,250 GM:380,500 GM:750
+61|PYROX-10|Pyriproxyfen 10% EC|Whiteflies aphide all type of sucking pest|40 ML|250 ML:170,500 ML:310,1 LTR:600
+62|PYROXYTHRIN|Pyriproxyfen 10% +~Bifenthrin 10% w/w EC|Control All stages of whitefly l.e. Eggs Nymphs and Adults|30 ML|100 ML:115,250 ML:250,500 ML:485,1 LTR:950
+63|KHATAM|Quinalphos 25% EC|Effective against aphids (Aphis gossypii) thrips|40 ML|250 ML:170,500 ML:310,1 LTR:600
+64|THIOSOL|Thiamethoxam 25% WG|Sucking Pest Control|10 GM|100 GM:55,250 GM:115,500 GM:210,1 KG:390
+65|THIOSOL MAX|Thiamethoxam 30% FS|Soil dwelling insect pest control and Used in Seeds Treatment (white Gurb)|40 ML Spray~Seed|500 ML:270,1 LTR:520
+66|THIOSOL GOLD|Thiomethoxam 12.6% +~Lamda Cyhalothrin 9.5% ZC|All Type of Sucking Pest Thrips Stem Borer Jassid|30 ML|250 ML:160,500 ML:310,1 LTR:600
+67|TAIFUN|Tolfenpyrad 15% EC|Sucking Pest Leaf miner Hoppers Chewing and Biting Pest Tobacco caterpillar|30 ML|100 ML:130,250 ML:295,500 ML:570,1 LTR:1100`;
+const PFUNG=`1|AZOXY SILVER|Azoxystrobin 23% SC|Control Range of Fungal Deases in all Crop|15 ML|100 ML:90,250 ML:210,500 ML:400
+2|AZOXY OPTI|Azoxystrobin 4.8% w/w +~Chlorothalonil 40.0% w/w SC|Diseases like Powdery mildew , Downy mildew, Leaf sport in Watermelon , cauliflower|60 ML / As per~Crop|100 ML:75,250 ML:175,500 ML:330
+3|AZOXY TOP|Azoxystrobin 18.2% w/w +~Difenoconazole 11.4% w/w SC|Powdery Mildew , Blast , Blight|20 ML|100 ML:120,250 ML:280,500 ML:550
+4|AZOXY GOLD|Azoxystrobin 11% +~Tebuconazole 18.3% SC|Broad Spectrum Fungicides to Control Fungal Deases|20 ML|100 ML:80,250 ML:180,500 ML:350
+5|CARBEZAM|Carbendazim 46.27 % SC|Mould, spot, mildew, scorch, rot and blight in a powdery mildew variety of crops|30 ML|250 ML:120,500 ML:225,1 LTR:435
+6|BENZOTIN|Carbendazim 50% WP|Controls like blast,stem rot,false smut,tikka,anthracnose,leaf spot,scab,coller rot.|40 GM|250 GM:100,500 GM:200,1 KG:380
+7|NEO SHARP|Carbendazim 12% +~Mancozeb 63% WP|Broad Spectrum Fungicides to Control Fungal Deases|30 GM|250 GM:95,500 GM:185,1 KG:350
+8|DITOX|Difenoconazole 25% EC|Powdery Mildew , Leaf sport , Rusts|20 ML|100 ML:100,250 ML:225,500 ML:430
+9|NEO HEXA|Hexaconazole 5% SC|Systemic Triazole fungicide , control Ascomycetes, Basidiomycetes, and Deuteromycetes fungi|40 ML|500 ML:90,1 LTR:160
+10|NEO HEXA 75|Hexaconazole 75% WG|Sheath blight and sheath rot on Paddy, Tikka leaf spot and Rust on Groundnut|8 GM|50 GM:75,100 GM:130,250 GM:300
+11|NEO HEXA KING|Hexaconazole 5% +~Validamycin 2.5%|Systemic Fungicide|30 ML|500 ML:125,1 LTR:235
+12|NEO M 45|Mancozeb 75% WP|Contact Fungicide|40 GM|250 GM:85,500 GM:170,1 KG:330
+13|MATAX|Metalaxyl 35% W.S.|Control leaf spot and rust disease of different types of crops like potatoes, chili, etc|20 GM|250 GM:115,500 GM:230,1 KG:450
+14|MATAX GOLD|Metalaxyl 8% +~Mancozeb 64% WP|To control plant diseases caused by Oomycete fungi|30 GM|250 GM:100,500 GM:190,1 KG:380
+15|PROPRIZOL|Picoxystrobin 7.05% +~Propiconazole 11.71% SC|Diseases like Powdery mildew , Downy mildew , rust , leaf sport , blight , and blast|20 ML|100 ML:110,250 ML:260,500 ML:500
+16|PROP 25|Propiconazole 25 % EC|Rusts , Leaf Spots , Blights , Bunts|30 ML|100 ML:85,250 ML:185,500 ML:350
+17|NEO SULF|Sulphar 80% WDG|Fungicide|1 KG ACRE|1 KG:150
+18|TEB STAR|Tebuconazole 25% WG|Control fungi, bacteria, and viruses affecting plants.|30 GM|100 GM:70,250 GM:145,500 GM:270
+19|NEO TEB|Tebuconazole 25.9% EC|Control Powdery Mildew, Fruit Rot of Chilli, Tikka in Groundnut|25 ML|250 ML:150,500 ML:290,1 LTR:560
+20|TEBUNOS|Tebuconazole 38.39% SC|Systemic action fungicide inhibits the reproduction and further growth of fungus.|25 ML|250 ML:170,500 ML:330,1 LTR:650
+21|TEBFLOXY|Tebuconaole 50% +~Trifloxystrobin 25% WG|Control early blight, powdery mildew, anthracnose, and rusts|80-120~GRAMS/ACRE|100 GM:260,250 GM:625
+22|TEB GOLD|Tebuconazole 10% +~Sulphar 65% WG|Control Powdery Mildew,fruit rot deases,Leaf Spot,Pod Blight etc|50 GM|250 GM:100,500 GM:180
+23|FLUMIDA|Thifuzamide 24 % SC|Control Rice sheath blight, tomato early blight, and potato black scruf|20 ML|100 ML:135,250 ML:325,500 ML:640,1 LTR:1270
+24|ROKON|Thiophanate Methyl 70% WP|Scab , Anthracnose , Powdery Mildew , Ring Rot , Rust|40 GM|100 GM:75,250 GM:180,500 GM:350
+25|TRYKON|Tricyclazole 70% WG|Systemic fungicide absorbed rapidly by the roots|15 GM|100 GM:140,250 GM:350
+26|TRIOBIN|Tricyclazole 20.4% w/w +~Azoxystrobin 8.8% w/w SC|Protective activity for both Sheath blight and Blast diseases management on crop|40 ML|250 ML:160,500 ML:310,1 LTR:600
+27|TRICOZ|Tricyclazole 18% +~Mancozeb 62% WP|Blast , Brown Leaf Spot , Seed Treatment|30 GM|250 GM:120,500 GM:220,1 KG:450
+28|TIP TOP|Tricyclazole 18.0% +~Tebuconazole 14.4% SC|Effective against various fungal diseases of blast control, vegetable, fruits and plantation.|30 ML|250 ML:135,500 ML:260,1 LTR:500
+29|VALEDY|Validamycin 3% L|Antibiotic fungicid which controls Sheath blight disease of Rice|40 ML|500 ML:115,1 LTR:220`;
+const PHERB=`1|NEO GLY 71|Amonium Salt of Glyphosate 71%~SG|Non Selective & Contact Herbicide|100 GM|100 GM:60,500 GM:275,1 KG:550
+2|ATAL|Atrazine 50% WP|For Sugarcane , Pineapples Maxadamia Nuts , Wheat , Guava|100 GM, As Per~Crop|500 GM:170,1 KG:350
+3|NEO GOLD|Bispyribac sodium 10% w/v SC|the weeds have already emerged and are 3-4 leaf stage depending upon soil and climatic factors of Rice|25 ML, As Per~Crop|250 ML:200,500 ML:390,1 LTR:760
+4|BUTEX|Butachlor 50%EC|Pre-emergence herbicide used in transplanted and direct-seeded rice|100-150 ML|500 ML:200,1 LTR:375
+5|CLODI KING|Clodinafop-propargyl 15% WP|control grassy weeds and wild oats, in wheat crops|20 GM|160 GM:180
+6|GLUFOS|Glufosinate ammonium 13.5%~w/w SL (15% w/v)|Tea gardens and cotton crops. It's a non-selective herbicide|150 ML|250 ML:80,500 ML:150,1 LTR:280,5 LTR:1320
+7|NEO GLY 41|Glyphosate 41% SL|Non Selective & Contact Herbicide|150 ML|500 ML:180,1 LTR:350,5 LTR:1625
+8|THYPER 10|Imazethapyr 10% SL~(1 LTR Imaze + 750ML SILION +~1 KG SULPHATE)|Selective post emergent Herbicide|400ML PER~ACRE|1 LTR:360
+9|MATCAN|Metribuzin 70% WP|For Sugarcane , Potato , Tomato , Soybean , Wheat|40 GM, As Per~Crop|100 GM:100,250 GM:230,500 GM:450
+10|OXY RIN|Oxyfluorfen 23.5 % EC|Selective Herbicide for Onions , Rice , Tea , Potato , Groundnuts , Mint|35 ML, As Per~Crop|100 ML:100,250 ML:220,500 ML:410,1 LTR:800
+11|PARA -~COMMANDO|Paraquat Dechloride 24% SL|Non Selective & Contact Herbicide|200 ML|500 ML:140,1 LTR:255
+12|PENDOLA|Pendimethalin 30% EC|Non Selective & Contact Herbicide|200 ML|500 ML:200,1 LTR:385
+13|PENDOLA PRIME|Pendimethalin 38.7% CS|annual grasses and certain broadleaf weeds.|100 ML|500 ML:170,1 LTR:320
+14|PENDOLA 302|Pendimethalin 30% +~Imazethapyr 2% EC|Annual grasses, seadges, broad leaved weeds in soybean crops|130 ML|500 ML:200,1 LTR:380
+15|PRETI -50|Pretilachlor 50% EC|Non Selective & Contact Herbicide|251 ML|500 ML:175,1 LTR:335
+16|TARFA|Quizalofop Ethyl 5 % EC|Selective Systemic Herbicide|40 ML|500 ML:230,1 LTR:450
+17|TARFA SUPER|Quizalofop Ethyl 10 % EC|Selective Systemic Herbicide|25 ML|500 ML:320,1 LTR:620
+18|TUMP GUARD|Tembotrione 34.4% W/W SC~(230 ML TEMBO + 800 ML SURFACT +~BOX)~Tembotrione 34.4% W/W SC~(115 ML TEMBO + 400 ML SURFACT +~BOX)|Controlling broadleaf and grassy weeds in maize (corn). It is applied at the 2–5 leaf stage of weeds~(typically 12–30 days after sowing)|115 ML PER~ACRE~115 ML PER~ACRE|230 ML:900,115 ML:460,230 ML:780,115 ML:400
+19|NEO 38|2,4-D Ethyl Ester 38% EC|Selictive Herbicide for Maize, Wheat, Sorghum, Sugarcane, Potato|100 to 150 ML /~As Per Crop|500 ML:145,1 LTR:270
+20|NEO 24|2,4-D Amino Salt 58% SL|Selective Systemic Herbicide|100 to 150 ML /~As Per Crop|500 ML:130,1 LTR:240`;
+const PPGR=`1|ETHEF-39|Ethephon 39% S.L|Improve coloration and accelerates uniform ripening of fruts|20 ML|500 ML:260,1 LTR:500
+2|GIB-BOOSTER|Gibberelic Acid 0.001% L|PGR & Plant Booster|30 ML|500 ML:85,1 LTR:150
+3|NEO PACLO 23|Paclobutrazole 23% SC|PGR & Plant Booster Special For Mango, Etc|20 ML, As Per~Crop|250 ML:160,500 ML:310,1 LTR:600
+4|PACLO STAR|Paclobutrazole 40% SC|PGR & Plant Booster Special For Mango, Etc|10 ML, As Per~Crop|100 ML:110,250 ML:260,500 ML:510,1 LTR:1000
+5|ACHIVER|Sodium Para-Nitro Phenolate 0.3~% SL|Improves flowering and fruiting in plants.|40 ML|500 ML:110,1 LTR:200
+6|NEO GOLD 98|Super Pottasium F Humate 98%~Purity (POUCH)~Super Pottasium F Humate 98%~Purity (DABBA)|Plant Growth Pramotor|30 GM~30 GM|250 GM:45,500 GM:80,1 KG:120,250 GM:60,500 GM:100,1 KG:155`;
+const PSIL=`1|NEO SPREDER|Silicon Based Excellent Spreader|Silicone Based, Spraeading|5 ML~10 ML|50 ML:25,100 ML:45,250 ML:95,500 ML:180,100 ML:37,250 ML:75,500 ML:140`;
+const ORIGP=()=>({co:{name:'NEOLECT CROP SCIENCE',tag:'Pesticides | Insecticides | Herbicides | PGR',email:'neolecropscie@gmail.com',date:'19-08-2026',logo:''},cats:[{id:'INSECTICIDES',name:'INSECTICIDES',products:PP(PINS)},{id:'FUNGICIDES',name:'FUNGICIDES',products:PP(PFUNG)},{id:'HERBICIDES',name:'HERBICIDES',products:PP(PHERB)},{id:'PLANT GROWTH REGULATOR',name:'PLANT GROWTH REGULATOR',products:PP(PPGR)},{id:'SILICON STICKER',name:'SILICON STICKER',products:PP(PSIL)}]});
+
 
 /* ================= NEOLECT portal: accounts, login, live background ================= */
 const SH=(()=>{const K=[],H0=[];let n=2,c=0;while(c<64){let p=true;for(let i=2;i*i<=n;i++)if(n%i===0){p=false;break}if(p){if(c<8)H0[c]=(Math.pow(n,.5)%1*4294967296)|0;K[c]=(Math.pow(n,1/3)%1*4294967296)|0;c++}n++}
@@ -366,7 +492,9 @@ const SH=(()=>{const K=[],H0=[];let n=2,c=0;while(c<64){let p=true;for(let i=2;i
 const hp=(id,pw)=>SH(id+':'+pw+':neolect-v1');
 const AKEY='neolect_accounts',SKEY='neolect_session',LKEY='neolect_last_id';
 let ACC=[],CUR=null,LST=null;
-const LISTS=[{id:'party',name:'Party Price List',key:'neolect_pl_v2_party'},{id:'staff',name:'Staff Price List',key:'neolect_pl_v2'}];
+const LISTS=[{id:'party',name:'Party Price List',key:'neolect_party_v1',shape:false,dcw:[5,15,21,28,10,11,10],hd:['SR NO.','BRAND NAME','TECHNICAL NAME','USES','DOSE Per 15 Ltr water','AVAILABLE PACKING','RATE WITH']},
+{id:'staff',name:'Staff Price List',key:'neolect_pl_v2',shape:true,dcw:[5,13,18,23,9,10,8,14],hd:['SR NO.','BRAND NAME','TECHNICAL NAME','USES','DOSE Per 15 Ltr water','AVAILABLE PACKING','RATE','PACK SHAPE']}];
+const ORIG=()=>LST&&LST.id==='party'?ORIGP():ORIG_S();
 const saveAcc=()=>{try{localStorage.setItem(AKEY,JSON.stringify(ACC))}catch(e){toast('Could not save accounts')}};
 function loadAcc(){try{ACC=JSON.parse(localStorage.getItem(AKEY))}catch(e){ACC=null}
  if(!Array.isArray(ACC)||!ACC.length||!ACC.some(a=>a.role==='admin')){
@@ -445,7 +573,7 @@ document.addEventListener('click',e=>{const t=e.target;
  const ac=t.closest('[data-ac]');if(ac)acct(ac.dataset.ac,ac.dataset.id)});
 
 /* ---------- home page + routing (#party / #staff) ---------- */
-function listStats(l){let d=null;try{d=JSON.parse(localStorage.getItem(l.key))}catch(e){}if(!d||!d.cats)d=ORIG();
+function listStats(l){let d=null;try{d=JSON.parse(localStorage.getItem(l.key))}catch(e){}if(!d||!d.cats)d=l.id==='party'?ORIGP():ORIG_S();
  return{pr:d.cats.reduce((n,c)=>n+c.products.length,0),pk:d.cats.reduce((n,c)=>n+c.products.reduce((x,p)=>x+p.packs.length,0),0)}}
 function renderHome(){const o=document.querySelector('#home details'),op=o&&o.open;
  $('#home').innerHTML=`<div class="hwrap"><h2>Choose a price list</h2><p style="color:#555;margin:0">Tap a list to open it. Use the Home button to come back.</p><div class="lgrid">${LISTS.map(l=>{const s=listStats(l);return `<a class="lx ${l.id}" href="#${l.id}"><span class="lt">${esc(l.name)}</span><span class="ls">${s.pr} products &middot; ${s.pk} packings</span><span class="go">Open &rarr;</span></a>`}).join('')}</div>
@@ -453,7 +581,7 @@ function renderHome(){const o=document.querySelector('#home details'),op=o&&o.op
 const refresh=()=>{LST?render():renderHome()};
 function goHome(){LST=null;$('#pl').hidden=true;$('#home').hidden=false;$('#hhome').hidden=true;$('#lname').hidden=true;
  $('#hlogo').src=LOGO;$('#hname').textContent='NEOLECT CROP SCIENCE';$('#hsub').textContent='Price List Portal';renderHome();document.title='NEOLECT CROP SCIENCE \u2013 Price List Portal'}
-function openList(l){LST=l;KEY=l.key;loadD();mkTabs();q='';cf='';view='dash';
+function openList(l){LST=l;KEY=l.key;SHP=l.shape;DCW=l.dcw;HD=l.hd;loadD();mkTabs();q='';cf='';view='dash';
  $('#home').hidden=true;$('#pl').hidden=false;$('#hhome').hidden=false;$('#lname').hidden=false;$('#lname').textContent=l.name;
  go('dash');document.title='NEOLECT \u2013 '+l.name;const p=$('#pl');p.style.animation='none';void p.offsetWidth;p.style.animation=''}
 function route(){if(!CUR)return;const l=LISTS.find(x=>x.id===(location.hash||'').slice(1));if(l)openList(l);else goHome();window.scrollTo(0,0)}
